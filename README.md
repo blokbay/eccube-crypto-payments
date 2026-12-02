@@ -26,9 +26,10 @@ Japanese instructions: README.ja.md
 1. Admin: Owner's Store > Plugin > Installed plugins > upload the file `blokbay-eccube.zip`
    (or from the command line: `bin/console eccube:plugin:install --path=blokbay-eccube.zip`).
 2. Enable "Blokbay crypto payments" (`bin/console eccube:plugin:enable --code=BlokbayPayment`).
-3. Open the plugin settings (Owner's Store > Plugin > Installed plugins > Blokbay > settings icon) and paste the secret key,
-   the public key and the webhook signing secret from the Blokbay dashboard (Payments from your site). The API base URL can stay empty.
-4. In the Blokbay dashboard set the webhook URL `https://your-shop/blokbay_payment/webhook` (shown on the settings page).
+3. Open the plugin settings (Owner's Store > Plugin > Installed plugins > Blokbay > settings icon) and click **Connect with Blokbay**
+   (or enter a wallet address and your email to start without an account): the keys and the webhook are set up for you.
+4. Only if you prefer to do it by hand: in "Advanced settings" paste the secret key, the public key and the webhook signing secret from the
+   Blokbay dashboard (Payments from your site), and set the webhook URL `https://your-shop/blokbay_payment/webhook` there.
 5. The method "Crypto (Blokbay)" is added to every delivery method. You can change this in Settings > Shop settings > Delivery methods.
 
 ## How it works
@@ -50,6 +51,7 @@ mail@blokbay.com, documentation https://blokbay.com/docs/api
 
 ## Changelog
 
+- 1.3.0: **Connect with Blokbay** (one click: sign in, confirm the wallet, come back: the keys and the webhook are set up for you), start with just a wallet and an email, status panel, API keys by hand in "Advanced settings". Administrators only, CSRF token, one-time state, PKCE. The plugin keeps the account email, the date of the last signed event and the coins in its own small table `plg_blokbay_payment_connect`, created the first time it is needed (no change to the settings table).
 - 1.2.0: updated texts (USDT, USDC, ETH, BTC and SOL; payment from a wallet or an exchange). No change to how the plugin works.
 - 1.1.0: shop currencies JPY, USD, EUR, GBP, CHF, CAD, AUD, SGD, HKD and AED.
 

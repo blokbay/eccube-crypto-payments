@@ -16,6 +16,7 @@ use Eccube\Service\OrderHelper;
 use Plugin\BlokbayPayment\Entity\Transaction;
 use Plugin\BlokbayPayment\Repository\TransactionRepository;
 use Plugin\BlokbayPayment\Service\BlokbayApi;
+use Plugin\BlokbayPayment\Service\ConnectStore;
 use Plugin\BlokbayPayment\Service\Method\BlokbayCrypto;
 use Plugin\BlokbayPayment\Service\OrderUpdater;
 use Symfony\Component\HttpFoundation\Request;
@@ -35,9 +36,12 @@ class PaymentController extends AbstractController
     private $updater;
     /** @var CartService */
     private $cartService;
+    /** @var ConnectStore */
+    private $connectStore;
 
-    public function __construct(OrderRepository $orderRepository, TransactionRepository $transactionRepository, OrderUpdater $updater, CartService $cartService)
+    public function __construct(OrderRepository $orderRepository, TransactionRepository $transactionRepository, OrderUpdater $updater, CartService $cartService, ConnectStore $connectStore)
     {
+        $this->connectStore = $connectStore;
         $this->orderRepository = $orderRepository;
         $this->transactionRepository = $transactionRepository;
         $this->updater = $updater;
@@ -140,6 +144,8 @@ class PaymentController extends AbstractController
         if ($config->getPublicKey() !== '' && (isset($ev['account']) ? $ev['account'] : null) !== $config->getPublicKey()) {
             return $this->reply(400, 'other account');
         }
+        // A correctly signed event reached this shop: the status panel of the settings page shows the date.
+        $this->connectStore->webhookSeen();
         if ($ev['type'] === 'ping') {
             return $this->reply(200, 'pong');
         }

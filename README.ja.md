@@ -46,6 +46,7 @@ mail@blokbay.com 、ドキュメント https://blokbay.com/docs/api
 
 ## 変更履歴
 
+- 1.3.0：**Blokbay と連携**（ワンクリック）を追加。Blokbay にサインインしてウォレットを確認するだけで、キーと Webhook が自動設定されます。ウォレットとメールだけで始める方法、ステータス表示、手動 API キー入力の「詳細設定」。管理者のみ、CSRF トークン、ワンタイム state、PKCE。連携したアカウントのメール、最後の署名付きイベントの日時、対応コインは専用の小さなテーブル `plg_blokbay_payment_connect` に保存されます（初回に自動作成。設定テーブルは変更しません）。
 - 1.2.0：説明文を更新（USDT、USDC、ETH、BTC、SOL、ウォレットまたは取引所からの支払い）。プラグインの動作に変更はありません。
 - 1.1.0：ショップの通貨 JPY、USD、EUR、GBP、CHF、CAD、AUD、SGD、HKD、AED に対応。
 

@@ -22,10 +22,11 @@
                             {{ 'blokbay_payment.admin.currency_required'|trans({'%currency%': currency, '%currencies%': currencies}) }}
                         </div>
                     {% endif %}
-                    <div class="card rounded border-0 mb-4">
-                        <div class="card-header"><span>{{ 'blokbay_payment.admin.keys'|trans }}</span></div>
+                    <div id="blokbay-connect">{{ connect_html|raw }}</div>
+                    <div class="card rounded border-0 mb-4" id="blokbay-advanced">
+                        <div class="card-header"><span>{{ advanced_title }}</span></div>
                         <div class="card-body">
-                            <p class="text-muted">{{ 'blokbay_payment.admin.keys_help'|trans }}</p>
+                            <p class="text-muted">{{ advanced_note }}</p>
                             <div class="row mb-2">
                                 <div class="col-3"><span>{{ 'blokbay_payment.admin.secret_key'|trans }}</span></div>
                                 <div class="col">

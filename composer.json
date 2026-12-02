@@ -1,6 +1,6 @@
 {
     "name": "blokbay/eccube-payment",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "description": "Decentralized crypto payment gateway for EC-CUBE 4: accept USDT, USDC, ETH, BTC and SOL straight to your own wallet.",
     "type": "eccube-plugin",
     "keywords": ["ec-cube", "eccube", "eccube4", "payment", "payment gateway", "crypto payments", "cryptocurrency", "bitcoin", "ethereum", "solana", "USDT", "USDC", "stablecoin", "non-custodial", "decentralized crypto payment gateway"],
