@@ -1,5 +1,7 @@
 # Blokbay crypto payments for EC-CUBE 4.2 / 4.3
 
+> **Decentralized crypto payment gateway** by [Blokbay](https://blokbay.com/crypto-payment-gateway): non-custodial, each payment is settled on the blockchain and goes straight to your own wallet, never to a Blokbay wallet. The 1% fee is withheld in the same transaction.
+
 Accept USDT, USDC, ETH, BTC and SOL in your EC-CUBE shop. At checkout the customer is sent to the secure Blokbay payment
 page, pays from their wallet or an exchange, and the money goes straight to your own wallet. Blokbay never holds your funds.
 
