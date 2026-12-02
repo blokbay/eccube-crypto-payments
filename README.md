@@ -45,6 +45,14 @@ Japanese instructions: README.ja.md
 - Cancel on the payment page, or an error while creating the payment: the stock is released and the cart is kept.
 - The same event delivered twice changes nothing. Payments are created with an Idempotency-Key per order, amount and attempt.
 
+## Test mode
+
+In the Blokbay dashboard ([Payments on your site](https://blokbay.com/dashboard/gateway)) turn on Test mode. It is off by default and turns off on its own after 24 hours. While it is on, the payments your site creates are test payments: the payment page says TEST, shows no address or QR code and has a "Simulate payment" button, which sends your site the usual payment.paid webhook with "test": true. No money moves and no fee is charged.
+
+Warning: while test mode is on, real orders on your site can also be marked as paid without any payment. Turn it off before you go back to real sales.
+
+A real payment of 1 USD with USDC on Polygon or Base also stays available, for a few cents of network fee.
+
 ## Support
 
 mail@blokbay.com, documentation https://blokbay.com/docs/api
