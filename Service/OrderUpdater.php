@@ -128,8 +128,11 @@ class OrderUpdater
             $amount = (string) (isset($p['amount']) ? $p['amount'] : '');
             $currency = (string) (isset($p['currency']) ? $p['currency'] : '');
             $expected = strtoupper((string) $Order->getCurrencyCode()) ?: $this->shopCurrency();
-            if ($tx->getAmount() === '' || $amount !== $tx->getAmount() || $currency !== $expected) {
-                $this->note($Order, 'Blokbay: payment '.$tx->getPaymentId().' reported '.$amount.' '.$currency.', expected '.$tx->getAmount().' '.$expected.'. Not marked as paid.');
+            // 1.3.1: the amount must also match the CURRENT order total (the customer may have gone back to the checkout and changed
+            // the order after this payment was created: an old, lower payment must never mark the new total as paid).
+            $current = BlokbayApi::amount($Order->getPaymentTotal(), $expected);
+            if ($tx->getAmount() === '' || $amount !== $tx->getAmount() || $currency !== $expected || $amount !== $current) {
+                $this->note($Order, 'Blokbay: payment '.$tx->getPaymentId().' reported '.$amount.' '.$currency.', expected '.$current.' '.$expected.' (order total). Not marked as paid.');
                 $this->em->flush();
 
                 return 'amount mismatch';

@@ -11,7 +11,9 @@ use Eccube\Common\Constant;
 use Eccube\Controller\AbstractController;
 use Eccube\Repository\PaymentRepository;
 use Plugin\BlokbayPayment\Service\BlokbayApi;
+use Plugin\BlokbayPayment\Service\BlokbayChat;
 use Plugin\BlokbayPayment\Service\BlokbayConnect;
+use Plugin\BlokbayPayment\Service\ChatStore;
 use Plugin\BlokbayPayment\Service\ConnectStore;
 use Plugin\BlokbayPayment\Entity\Config;
 use Plugin\BlokbayPayment\Form\Type\Admin\ConfigType;
@@ -39,11 +41,14 @@ class ConfigController extends AbstractController
     private $csrf;
     /** @var ConnectStore */
     private $connectStore;
+    /** @var ChatStore */
+    private $chatStore;
 
-    public function __construct(ConfigRepository $configRepository, PaymentRepository $paymentRepository, OrderUpdater $updater, CsrfTokenManagerInterface $csrf, ConnectStore $connectStore)
+    public function __construct(ConfigRepository $configRepository, PaymentRepository $paymentRepository, OrderUpdater $updater, CsrfTokenManagerInterface $csrf, ConnectStore $connectStore, ChatStore $chatStore)
     {
         $this->csrf = $csrf;
         $this->connectStore = $connectStore;
+        $this->chatStore = $chatStore;
         $this->configRepository = $configRepository;
         $this->paymentRepository = $paymentRepository;
         $this->updater = $updater;
@@ -101,7 +106,31 @@ class ConfigController extends AbstractController
             'connect_html' => $this->connectHtml($Config, $connect, $webhookUrl, preg_match('/^[a-z_]{1,20}$/', $result) ? $result : ''),
             'advanced_title' => $advancedTitle,
             'advanced_note' => $advancedNote,
+            'chat_html' => (new BlokbayChat((string) $request->getLocale()))->settings($this->chatStore->get(), [
+                'action' => $this->generateUrl('blokbay_payment_admin_chat'),
+                'fields' => $this->tokenField(),
+                'save' => trans('blokbay_payment.admin.save'),
+            ]),
         ];
+    }
+
+    /**
+     * Optional chat button: saved with its own form, apart from the payment settings (POST with the EC-CUBE CSRF token).
+     *
+     * @Route("/%eccube_admin_route%/blokbay_payment/chat", name="blokbay_payment_admin_chat", methods={"POST"})
+     */
+    public function chat(Request $request)
+    {
+        $this->isTokenValid(); // 403 without the CSRF token
+        list($settings, $error) = (new BlokbayChat((string) $request->getLocale()))->accept($request->request->all('blokbay_chat'), $this->chatStore->get());
+        $this->chatStore->set($settings);
+        if ($error !== '') {
+            $this->addError($error, 'admin');
+        } else {
+            $this->addSuccess('admin.common.save_complete', 'admin');
+        }
+
+        return $this->redirect($this->generateUrl('blokbay_payment_admin_config') . '#blokbay-chat');
     }
 
     /**
@@ -252,11 +281,16 @@ class ConfigController extends AbstractController
         }
         $html .= $connect->box($Config->getSecretKey() !== '', isset($data['email']) ? (string) $data['email'] : '', $status, $start, [
             'action' => $this->generateUrl('blokbay_payment_admin_connect_express'),
-            'fields' => '<input type="hidden" name="' . BlokbayConnect::e(Constant::TOKEN_NAME) . '" value="' . BlokbayConnect::e($this->tokenValue()) . '">',
+            'fields' => $this->tokenField(),
             'email' => '',
         ], $result);
 
         return $html;
+    }
+
+    private function tokenField()
+    {
+        return '<input type="hidden" name="' . BlokbayConnect::e(Constant::TOKEN_NAME) . '" value="' . BlokbayConnect::e($this->tokenValue()) . '">';
     }
 
     private function tokenValue()

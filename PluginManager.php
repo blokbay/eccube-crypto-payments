@@ -79,5 +79,10 @@ class PluginManager extends AbstractPluginManager
     {
         // The payment row and the Blokbay transactions are kept: past orders still reference them.
         $this->disable($meta, $container);
+        try {
+            $container->get('doctrine.orm.entity_manager')->getConnection()->executeStatement('DELETE FROM plg_blokbay_payment_connect WHERE id = 2'); // settings of the chat button
+        } catch (\Throwable $e) {
+            // table never created
+        }
     }
 }

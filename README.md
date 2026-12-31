@@ -32,6 +32,9 @@ Japanese instructions: README.ja.md
    Blokbay dashboard (Payments from your site), and set the webhook URL `https://your-shop/blokbay_payment/webhook` there.
 5. The method "Crypto (Blokbay)" is added to every delivery method. You can change this in Settings > Shop settings > Delivery methods.
 
+## Optional chat button (since 1.4.0)
+Off by default. At the end of the plugin's settings page write your @nickname and turn the button on: your store shows a plain link that opens an end-to-end encrypted chat with you on [Blokbay Chat](https://chat.blokbay.com/). You and your customers sign in with a crypto wallet such as MetaMask: no password, no email, no phone number. No script and no request from your site; never on the cart and checkout pages.
+
 ## How it works
 
 - The order goes to "Pending payment" (決済処理中) and the customer is redirected to the Blokbay payment page.
@@ -58,6 +61,7 @@ A real payment of 1 USD with USDC on Polygon or Base also stays available, for a
 mail@blokbay.com, documentation https://blokbay.com/docs/api
 
 ## Changelog
+- 1.4.0: optional chat button (Blokbay Chat), off by default. Payments are unchanged.
 
 - 1.3.0: **Connect with Blokbay** (one click: sign in, confirm the wallet, come back: the keys and the webhook are set up for you), start with just a wallet and an email, status panel, API keys by hand in "Advanced settings". Administrators only, CSRF token, one-time state, PKCE. The plugin keeps the account email, the date of the last signed event and the coins in its own small table `plg_blokbay_payment_connect`, created the first time it is needed (no change to the settings table).
 - 1.2.0: updated texts (USDT, USDC, ETH, BTC and SOL; payment from a wallet or an exchange). No change to how the plugin works.
